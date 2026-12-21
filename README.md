@@ -1,33 +1,28 @@
-# 📌 موقع الأسئلة والأجوبة للشيخ أحمد حمدي
 
-## 🎯 فكرة الموقع
-موقع يتيح للمستخدمين طرح الأسئلة، ويقوم الشيخ أحمد حمدي بالإجابة عليها. جميع الأسئلة (المجابة وغير المجابة) تكون مرئية للجميع، ويمكن للشيخ فقط تسجيل الدخول وإدارة الأسئلة.
+# OMAR AI 🧠
 
----
+An evolving, modular AI ecosystem.
 
-## 🛠️ التقنيات المستخدمة
-- **HTML, CSS, JavaScript** → لإنشاء وتصميم الموقع.
-- **Firebase (Firestore + Authentication)** → لتخزين الأسئلة وإدارة تسجيل الدخول عبر حساب Google.
-- **GitHub Pages** → لاستضافة الموقع مجانًا.
+## Vision
+Build a local-first AI system with:
+- Multi-model collaboration
+- Long-term memory
+- Continuous learning
+- Autonomous tools
+- Experimental neural core
 
----
+## Architecture
+- Intelligence Core
+- Memory System
+- Learning Engine
+- Multi-AI Network
+- Agent System
 
-## ✨ مميزات الموقع
-- يمكن لأي شخص طرح الأسئلة، وتكون مرئية للجميع فورًا.
-- يتم تقسيم الأسئلة إلى:
-  - **أسئلة غير مجابة** (بانتظار رد الشيخ).
-  - **أسئلة مجابة** (تمت الإجابة عليها من قبل الشيخ).
-- تسجيل دخول **الشيخ فقط** عبر حساب Google لإدارة الأسئلة:
-  - الإجابة على الأسئلة غير المجابة.
-  - حذف الأسئلة غير المجابة.
-  - حذف جميع الأسئلة.
-- تصميم ديني بسيط مع استخدام اللون الأخضر.
-- عرض مواقع التواصل الخاصة بالشيخ أسفل الموقع.
-- رسالة **"صلي على النبي ﷺ"** في الفوتر مع إشارة لمطور الموقع.
+## Principles
+- Free-first development
+- Privacy-first architecture
+- Human-supervised self-improvement
+- Modular and extensible design
 
----
-
-## 🚀 كيفية تشغيل المشروع
-1. **انسخ الكود من GitHub**:
-   ```sh
-   git clone https://github.com/USERNAME/REPO-NAME.git
+## Status
+Project initialization.
