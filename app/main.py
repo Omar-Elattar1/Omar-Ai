@@ -1,11 +1,19 @@
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from datetime import datetime, timezone
+from pathlib import Path
 import re
 import math
 
 from .memory import remember, recall
+
+
+# ==============================
+# OMAR AI CONFIGURATION
+# ==============================
 
 app = FastAPI(
     title="OMAR AI",
@@ -14,14 +22,44 @@ app = FastAPI(
 )
 
 
+# ==============================
+# FRONTEND CONFIGURATION
+# ==============================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+
+if not FRONTEND_DIR.exists():
+    raise RuntimeError("Frontend directory not found!")
+
+app.mount(
+    "/static",
+    StaticFiles(directory=FRONTEND_DIR),
+    name="static"
+)
+
+
+# ==============================
+# REQUEST MODEL
+# ==============================
+
 class ChatRequest(BaseModel):
     message: str
 
 
+# ==============================
+# TEXT PROCESSING
+# ==============================
+
 def tokenize(text):
+
     text = text.lower()
 
-    words = re.findall(r"\w+", text, flags=re.UNICODE)
+    words = re.findall(
+        r"\w+",
+        text,
+        flags=re.UNICODE
+    )
 
     stop_words = {
         "the", "and", "for", "with", "that",
@@ -38,6 +76,10 @@ def tokenize(text):
         if len(word) > 1 and word not in stop_words
     ]
 
+
+# ==============================
+# MEMORY RETRIEVAL
+# ==============================
 
 def retrieve_memories(query, limit=3):
 
@@ -65,7 +107,9 @@ def retrieve_memories(query, limit=3):
         if not memory_words:
             continue
 
-        overlap = query_words.intersection(memory_words)
+        overlap = query_words.intersection(
+            memory_words
+        )
 
         if not overlap:
             continue
@@ -88,18 +132,21 @@ def retrieve_memories(query, limit=3):
     return results[:limit]
 
 
+# ==============================
+# HOME PAGE
+# ==============================
+
 @app.get("/")
 def home():
 
-    return {
-        "name": "OMAR AI",
-        "status": "online",
-        "version": "0.3.0",
-        "mode": "free-local",
-        "memory": "enabled",
-        "smart_retrieval": "enabled"
-    }
+    return FileResponse(
+        FRONTEND_DIR / "index.html"
+    )
 
+
+# ==============================
+# HEALTH CHECK
+# ==============================
 
 @app.get("/health")
 def health():
@@ -112,6 +159,10 @@ def health():
     }
 
 
+# ==============================
+# CHAT SYSTEM
+# ==============================
+
 @app.post("/chat")
 def chat(data: ChatRequest):
 
@@ -122,13 +173,15 @@ def chat(data: ChatRequest):
             "error": "Empty message"
         }
 
-    # Search old memories before saving
-    relevant_memories = retrieve_memories(message)
+    # Search old memories
+    relevant_memories = retrieve_memories(
+        message
+    )
 
-    # Save the new message
+    # Save new memory
     saved_memory = remember(message)
 
-    # Count all stored memories
+    # Count stored memories
     memories = recall()
 
     return {
@@ -137,7 +190,9 @@ def chat(data: ChatRequest):
         "saved": True,
         "memory_count": len(memories),
         "latest_memory": saved_memory,
-        "relevant_memory_count": len(relevant_memories),
+        "relevant_memory_count": len(
+            relevant_memories
+        ),
         "relevant_memories": relevant_memories,
         "response": "OMAR AI Core is initializing...",
         "timestamp": datetime.now(
@@ -145,6 +200,10 @@ def chat(data: ChatRequest):
         ).isoformat()
     }
 
+
+# ==============================
+# MEMORY SYSTEM
+# ==============================
 
 @app.get("/memory")
 def get_memory():
@@ -157,6 +216,10 @@ def get_memory():
     }
 
 
+# ==============================
+# MEMORY SEARCH
+# ==============================
+
 @app.get("/memory/search")
 def search_memory(q: str):
 
@@ -165,7 +228,10 @@ def search_memory(q: str):
             "error": "Empty search query"
         }
 
-    results = retrieve_memories(q, limit=10)
+    results = retrieve_memories(
+        q,
+        limit=10
+    )
 
     return {
         "query": q,
