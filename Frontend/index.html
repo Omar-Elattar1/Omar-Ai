@@ -1,0 +1,93 @@
+cat > frontend/index.html <<'EOF'
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b10">
+    <title>OMAR AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">O</div>
+            <div>
+                <h2>OMAR AI</h2>
+                <small>Personal Intelligence</small>
+            </div>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            + محادثة جديدة
+        </button>
+
+        <div class="nav">
+            <button class="nav-item active" data-view="chat">◈ المحادثة</button>
+            <button class="nav-item" data-view="memory">▤ الذاكرة</button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            <span id="connection">جاري الاتصال...</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <strong id="pageTitle">المحادثة</strong>
+                <small>Local AI System</small>
+            </div>
+            <div class="version">CORE 0.2.0</div>
+        </header>
+
+        <section id="chatView" class="view">
+            <div class="welcome" id="welcome">
+                <div class="welcome-logo">O</div>
+                <h1>أنا <span>OMAR AI</span></h1>
+                <p>مساحتك الخاصة للتفكير والتعلم.</p>
+                <div class="notice">
+                    النظام متصل. الذكاء الاصطناعي الأساسي لا يزال قيد التطوير.
+                </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+            <form class="composer" id="chatForm">
+                <textarea
+                    id="messageInput"
+                    placeholder="اكتب رسالتك إلى OMAR AI..."
+                    rows="1"
+                    required
+                ></textarea>
+                <button type="submit" id="sendButton">↑</button>
+            </form>
+
+            <p class="disclaimer">OMAR AI · Private Local Environment</p>
+        </section>
+
+        <section id="memoryView" class="view hidden">
+            <div class="memory-header">
+                <h1>ذاكرة OMAR AI</h1>
+                <p>المعلومات المحفوظة محليًا داخل نظامك.</p>
+                <div class="memory-count">
+                    <span id="memoryCount">0</span>
+                    <small>ذكريات محفوظة</small>
+                </div>
+                <button id="refreshMemory">تحديث الذاكرة ↻</button>
+            </div>
+            <div id="memoryList" class="memory-list"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
+EOF
