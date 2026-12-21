@@ -3,10 +3,12 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from datetime import datetime, timezone
 
+from .memory import remember, recall
+
 app = FastAPI(
     title="OMAR AI",
     description="Free Local AI System",
-    version="0.1.0"
+    version="0.2.0"
 )
 
 
@@ -19,8 +21,9 @@ def home():
     return {
         "name": "OMAR AI",
         "status": "online",
-        "version": "0.1.0",
-        "mode": "free-local"
+        "version": "0.2.0",
+        "mode": "free-local",
+        "memory": "enabled"
     }
 
 
@@ -34,6 +37,7 @@ def health():
 
 @app.post("/chat")
 def chat(data: ChatRequest):
+
     message = data.message.strip()
 
     if not message:
@@ -41,9 +45,28 @@ def chat(data: ChatRequest):
             "error": "Empty message"
         }
 
+    # Save the new message
+    saved_memory = remember(message)
+
+    # Load previous memories
+    memories = recall()
+
     return {
         "name": "OMAR AI",
         "received": message,
+        "saved": True,
+        "memory_count": len(memories),
+        "latest_memory": saved_memory,
         "response": "OMAR AI Core is initializing...",
         "timestamp": datetime.now(timezone.utc).isoformat()
+    }
+
+
+@app.get("/memory")
+def get_memory():
+    memories = recall()
+
+    return {
+        "memory_count": len(memories),
+        "memories": memories
     }
