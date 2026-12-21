@@ -1,4 +1,3 @@
-cat > frontend/script.js <<'EOF'
 const chatForm = document.getElementById("chatForm");
 const messageInput = document.getElementById("messageInput");
 const messages = document.getElementById("messages");
@@ -163,4 +162,3 @@ messageInput.addEventListener("keydown", event => {
 });
 
 checkConnection();
-EOF
