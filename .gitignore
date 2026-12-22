@@ -1,0 +1,8 @@
+app/memory.json
+__pycache__/
+*.pyc
+venv/
+.env
+frontend/*.save
+frontend/*.save.*
+frontend/*.before-fix

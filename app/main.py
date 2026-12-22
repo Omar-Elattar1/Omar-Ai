@@ -1,14 +1,27 @@
-
-from fastapi import FastAPI
-from pydantic import BaseModel
+from pathlib import Path
 from datetime import datetime, timezone
 
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+
 from .memory import remember, recall
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = FastAPI(
     title="OMAR AI",
     description="Free Local AI System",
-    version="0.2.0"
+    version="0.3.0"
+)
+
+app.mount(
+    "/static",
+    StaticFiles(directory=str(FRONTEND_DIR)),
+    name="static"
 )
 
 
@@ -18,13 +31,7 @@ class ChatRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {
-        "name": "OMAR AI",
-        "status": "online",
-        "version": "0.2.0",
-        "mode": "free-local",
-        "memory": "enabled"
-    }
+    return FileResponse(FRONTEND_DIR / "index.html")
 
 
 @app.get("/health")
@@ -37,18 +44,12 @@ def health():
 
 @app.post("/chat")
 def chat(data: ChatRequest):
-
     message = data.message.strip()
 
     if not message:
-        return {
-            "error": "Empty message"
-        }
+        return {"error": "Empty message"}
 
-    # Save the new message
     saved_memory = remember(message)
-
-    # Load previous memories
     memories = recall()
 
     return {
